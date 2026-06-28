@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAP Systems Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <section>
+          <p class="eyebrow">SAP Operations Center</p>
+          <h1>Мониторинг SAP-ландшафта</h1>
+        </section>
+        <section class="timebox" aria-label="Сводка обновления">
+          <span>Обновлено</span>
+          <strong id="updatedAt">--:--:--</strong>
+        </section>
+      </header>
+
+      <section class="summary" aria-label="Сводные показатели">
+        <article class="metric metric-ok">
+          <span>Доступность</span>
+          <strong id="avgAvailability">--%</strong>
+          <small>среднее по системам</small>
+        </article>
+        <article class="metric metric-warn">
+          <span>Очереди RFC</span>
+          <strong id="rfcTotal">--</strong>
+          <small>активных задач</small>
+        </article>
+        <article class="metric metric-hot">
+          <span>Ошибки IDoc</span>
+          <strong id="idocTotal">--</strong>
+          <small>за последний час</small>
+        </article>
+        <article class="metric metric-cool">
+          <span>Средний отклик</span>
+          <strong id="avgResponse">-- ms</strong>
+          <small>dialog response</small>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="systems-panel" aria-label="Список SAP систем">
+          <div class="panel-head">
+            <h2>Системы</h2>
+            <button id="refreshBtn" class="icon-btn" title="Обновить данные" aria-label="Обновить данные">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v6h-6"/>
+              </svg>
+            </button>
+          </div>
+          <div id="systemsList" class="systems-list"></div>
+        </aside>
+
+        <section class="detail-panel" aria-label="Детали выбранной системы">
+          <div class="detail-hero">
+            <div>
+              <p id="selectedType" class="eyebrow">--</p>
+              <h2 id="selectedName">Выберите систему</h2>
+            </div>
+            <div id="selectedStatus" class="status-pill">--</div>
+          </div>
+
+          <div class="detail-grid">
+            <article class="tile">
+              <span>CPU</span>
+              <strong id="cpuValue">--%</strong>
+              <div class="bar"><span id="cpuBar"></span></div>
+            </article>
+            <article class="tile">
+              <span>Память</span>
+              <strong id="memoryValue">--%</strong>
+              <div class="bar"><span id="memoryBar"></span></div>
+            </article>
+            <article class="tile">
+              <span>База данных</span>
+              <strong id="dbValue">-- ms</strong>
+              <div class="bar"><span id="dbBar"></span></div>
+            </article>
+            <article class="tile">
+              <span>Диалоги</span>
+              <strong id="dialogValue">--</strong>
+              <div class="bar"><span id="dialogBar"></span></div>
+            </article>
+          </div>
+
+          <section class="chart-panel" aria-label="График нагрузки">
+            <div class="panel-head">
+              <h2>Нагрузка за 12 интервалов</h2>
+              <div class="legend">
+                <span><i class="dot cpu"></i>CPU</span>
+                <span><i class="dot mem"></i>Memory</span>
+              </div>
+            </div>
+            <canvas id="loadChart" width="940" height="260"></canvas>
+          </section>
+        </section>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="events-panel">
+          <div class="panel-head">
+            <h2>Инциденты</h2>
+            <span id="incidentCount" class="counter">0</span>
+          </div>
+          <div id="eventsList" class="events-list"></div>
+        </article>
+
+        <article class="landscape-panel">
+          <div class="panel-head">
+            <h2>Ландшафт</h2>
+            <span class="counter">PRD / QAS / DEV</span>
+          </div>
+          <div class="landscape" aria-label="Схема ландшафта SAP">
+            <div class="node node-dev">DEV</div>
+            <div class="link"></div>
+            <div class="node node-qas">QAS</div>
+            <div class="link"></div>
+            <div class="node node-prd">PRD</div>
+            <div class="node node-cloud">BTP</div>
+            <div class="node node-int">PI/PO</div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
